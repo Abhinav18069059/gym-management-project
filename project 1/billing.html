@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Billing | Gym Management</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div class="container">
+    <h2>Billing Section</h2>
+
+    <!-- Add Bill Form -->
+    <div class="form-box">
+      <h3>Generate Bill</h3>
+      <input type="text" id="memberId" placeholder="Member ID" />
+      <input type="number" id="amount" placeholder="Amount" />
+      <button id="generateBillBtn">Generate Bill</button>
+    </div>
+
+    <!-- Show Bills -->
+    <div class="bill-list">
+      <h3>All Bills</h3>
+      <table border="1" width="100%">
+        <thead>
+          <tr>
+            <th>Bill ID</th>
+            <th>Member ID</th>
+            <th>Amount</th>
+            <th>Date</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="billsTable"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script type="module" src="assets/js/firebase-init.js"></script>
+  <script type="module" src="assets/js/billing.js"></script>
+</body>
+</html>

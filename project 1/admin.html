@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Dashboard | FitLife Gym</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <header>
+    <h1>⚡ FitLife Gym - Admin Dashboard</h1>
+  </header>
+
+  <div class="section">
+    <h2>👥 Manage Members</h2>
+    <p>Add, update, or remove members.</p>
+  </div>
+
+  <div class="section">
+    <h2>📊 Reports</h2>
+    <p>Track attendance, diet, and progress.</p>
+  </div>
+
+  <div class="section" style="text-align:center;">
+    <button id="logoutBtn">Logout</button>
+  </div>
+
+  <!-- Firebase SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+  <!-- Firebase Init -->
+  <script src="assets/js/firebase-init.js"></script>
+  <script>
+    document.getElementById("logoutBtn").addEventListener("click", async () => {
+      await auth.signOut();
+      window.location.href = "login.html";
+    });
+  </script>
+</body>
+</html>

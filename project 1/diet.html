@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Diet Plans | FitLife Gym</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <header>
+    <h1>🥗 FitLife Gym - Diet Plans</h1>
+  </header>
+
+  <!-- Preloaded Diet Plans -->
+  <div class="section">
+    <h2>Weight Loss Plan</h2>
+    <ul>
+      <li>Breakfast: Oats + Green Tea</li>
+      <li>Lunch: Brown Rice + Grilled Chicken</li>
+      <li>Dinner: Vegetable Soup + Salad</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>Muscle Gain Plan</h2>
+    <ul>
+      <li>Breakfast: Eggs + Protein Shake</li>
+      <li>Lunch: Chicken Breast + Sweet Potato</li>
+      <li>Dinner: Salmon + Quinoa</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>Maintenance Plan</h2>
+    <ul>
+      <li>Breakfast: Smoothie Bowl</li>
+      <li>Lunch: Grilled Fish + Veggies</li>
+      <li>Dinner: Brown Rice + Paneer (or Chicken)</li>
+    </ul>
+  </div>
+
+  <!-- Admin can update plans -->
+  <div id="adminSection" class="section" style="display:none;">
+    <h2>✏️ Update Diet Plan (Admin)</h2>
+    <input id="planTitle" type="text" placeholder="Plan Title (e.g. Keto Plan)" style="width:100%; padding:10px; margin:10px 0;"/>
+    <textarea id="planDetails" placeholder="Enter meals..." style="width:100%; height:100px; padding:10px; background:#333; color:#fff; border:none; border-radius:5px;"></textarea>
+    <button id="savePlanBtn">Save Plan</button>
+  </div>
+
+  <div class="section" style="text-align:center;">
+    <button onclick="window.location.href='index.html'">⬅ Back to Dashboard</button>
+    <button id="logoutBtn">Logout</button>
+  </div>
+
+  <!-- Firebase SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+  <!-- Firebase Init -->
+  <script src="assets/js/firebase-init.js"></script>
+  <script>
+    const logoutBtn = document.getElementById("logoutBtn");
+    const adminSection = document.getElementById("adminSection");
+
+    // Logout
+    logoutBtn.addEventListener("click", async () => {
+      await auth.signOut();
+      window.location.href = "login.html";
+    });
+
+    // Check user role
+    auth.onAuthStateChanged(async (user) => {
+      if (user) {
+        const doc = await db.collection("users").doc(user.uid).get();
+        if (doc.exists && doc.data().role === "admin") {
+          adminSection.style.display = "block";
+        }
+      } else {
+        window.location.href = "login.html";
+      }
+    });
+
+    // Save new plan (for admin)
+    document.getElementById("savePlanBtn").addEventListener("click", async () => {
+      const title = document.getElementById("planTitle").value;
+      const details = document.getElementById("planDetails").value;
+
+      if (title && details) {
+        await db.collection("dietPlans").add({
+          title: title,
+          details: details,
+          createdAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+        alert("✅ Diet Plan Saved!");
+        location.reload();
+      } else {
+        alert("❌ Please enter title and details");
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Member Dashboard</title>
+  <style>
+    body { background:#111; color:#fff; font-family:sans-serif; text-align:center; padding:50px; }
+  </style>
+</head>
+<body>
+  <h1>💪 Member Dashboard</h1>
+  <p>Welcome to your fitness journey!</p>
+  <button id="logoutBtn">Logout</button>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="assets/js/firebase-init.js"></script>
+  <script>
+    document.getElementById("logoutBtn").addEventListener("click", async () => {
+      await auth.signOut();
+      location.href = "login.html";
+    });
+  </script>
+</body>
+</html>

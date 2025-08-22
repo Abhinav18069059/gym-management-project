@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Member Dashboard | FitLife Gym</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <header>
+    <h1>💪 FitLife Gym - Member Dashboard</h1>
+  </header>
+
+  <div class="banner">
+    <img src="https://images.unsplash.com/photo-1558611848-73f7eb4001a1" alt="Gym Banner"/>
+  </div>
+
+  <div class="section">
+    <h2>🏋️ Workout Plan</h2>
+    <p>Mon - Chest & Triceps</p>
+    <p>Tue - Back & Biceps</p>
+    <p>Wed - Legs</p>
+    <p>Thu - Shoulders</p>
+    <p>Fri - Cardio + Core</p>
+  </div>
+
+  <div class="section">
+    <h2>🥗 Diet Plan</h2>
+    <p>Breakfast: Oats, banana, protein shake</p>
+    <p>Lunch: Brown rice, chicken breast, veggies</p>
+    <p>Dinner: Grilled fish, salad</p>
+  </div>
+
+  <div class="section">
+    <h2>📅 Membership Info</h2>
+    <p>Valid till: <strong>31 Dec 2025</strong></p>
+  </div>
+
+  <div class="section" style="text-align:center;">
+    <button id="logoutBtn">Logout</button>
+  </div>
+
+  <!-- Firebase SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+  <!-- Firebase Init -->
+  <script src="assets/js/firebase-init.js"></script>
+  <script>
+    document.getElementById("logoutBtn").addEventListener("click", async () => {
+      await auth.signOut();
+      alert("👋 Logged out");
+      window.location.href = "login.html";
+    });
+  </script>
+</body>
+</html>
